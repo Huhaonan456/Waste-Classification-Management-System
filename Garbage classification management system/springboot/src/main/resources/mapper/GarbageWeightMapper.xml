@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.example.mapper.GarbageWeightMapper">
+
+    <resultMap id="GarbageWeightResult" type="com.example.entity.GarbageWeight">
+        <result property="id" column="id"/>
+        <result property="userId" column="user_id"/>
+        <result property="userName" column="user_name"/>
+        <result property="dryWeight" column="dry_weight"/>
+        <result property="wetWeight" column="wet_weight"/>
+        <result property="recyclableWeight" column="recyclable_weight"/>
+        <result property="totalWeight" column="total_weight"/>
+        <result property="createTime" column="create_time"/>
+    </resultMap>
+
+    <insert id="insert" parameterType="com.example.entity.GarbageWeight">
+        insert into garbage_weight (user_id, user_name, dry_weight, wet_weight, recyclable_weight, total_weight, create_time)
+        values (#{userId}, #{userName}, #{dryWeight}, #{wetWeight}, #{recyclableWeight}, #{totalWeight}, #{createTime})
+    </insert>
+
+    <update id="updateById" parameterType="com.example.entity.GarbageWeight">
+        update garbage_weight
+        <set>
+            <if test="userId != null">user_id = #{userId},</if>
+            <if test="userName != null">user_name = #{userName},</if>
+            <if test="dryWeight != null">dry_weight = #{dryWeight},</if>
+            <if test="wetWeight != null">wet_weight = #{wetWeight},</if>
+            <if test="recyclableWeight != null">recyclable_weight = #{recyclableWeight},</if>
+            <if test="totalWeight != null">total_weight = #{totalWeight},</if>
+            <if test="createTime != null">create_time = #{createTime},</if>
+        </set>
+        where id = #{id}
+    </update>
+
+    <delete id="deleteById" parameterType="Integer">
+        delete from garbage_weight where id = #{id}
+    </delete>
+
+    <select id="selectAll" parameterType="com.example.entity.GarbageWeight" resultMap="GarbageWeightResult">
+        select * from garbage_weight
+        <where>
+            <if test="userId != null">and user_id = #{userId}</if>
+            <if test="userName != null">and user_name like concat('%', #{userName}, '%')</if>
+        </where>
+        order by create_time desc
+    </select>
+
+</mapper>

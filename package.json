@@ -1,0 +1,6 @@
+{
+  "dependencies": {
+    "element-plus": "^2.13.7",
+    "sass": "^1.77.8"
+  }
+}

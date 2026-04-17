@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.example.mapper.SupervisionRecordMapper">
+
+    <resultMap id="SupervisionRecordResult" type="com.example.entity.SupervisionRecord">
+        <result property="id" column="id"/>
+        <result property="supervisorId" column="supervisor_id"/>
+        <result property="supervisorName" column="supervisor_name"/>
+        <result property="userId" column="user_id"/>
+        <result property="userName" column="user_name"/>
+        <result property="points" column="points"/>
+        <result property="type" column="type"/>
+        <result property="description" column="description"/>
+        <result property="createTime" column="create_time"/>
+    </resultMap>
+
+    <insert id="insert" parameterType="com.example.entity.SupervisionRecord">
+        insert into supervision_record (supervisor_id, supervisor_name, user_id, user_name, points, type, description, create_time)
+        values (#{supervisorId}, #{supervisorName}, #{userId}, #{userName}, #{points}, #{type}, #{description}, #{createTime})
+    </insert>
+
+    <update id="updateById" parameterType="com.example.entity.SupervisionRecord">
+        update supervision_record
+        <set>
+            <if test="supervisorId != null">supervisor_id = #{supervisorId},</if>
+            <if test="supervisorName != null">supervisor_name = #{supervisorName},</if>
+            <if test="userId != null">user_id = #{userId},</if>
+            <if test="userName != null">user_name = #{userName},</if>
+            <if test="points != null">points = #{points},</if>
+            <if test="type != null">type = #{type},</if>
+            <if test="description != null">description = #{description},</if>
+            <if test="createTime != null">create_time = #{createTime},</if>
+        </set>
+        where id = #{id}
+    </update>
+
+    <delete id="deleteById" parameterType="Integer">
+        delete from supervision_record where id = #{id}
+    </delete>
+
+    <select id="selectAll" parameterType="com.example.entity.SupervisionRecord" resultMap="SupervisionRecordResult">
+        select * from supervision_record
+        <where>
+            <if test="supervisorId != null">and supervisor_id = #{supervisorId}</if>
+            <if test="userId != null">and user_id = #{userId}</if>
+            <if test="userName != null">and user_name like concat('%', #{userName}, '%')</if>
+            <if test="type != null">and type = #{type}</if>
+        </where>
+        order by create_time desc
+    </select>
+
+</mapper>

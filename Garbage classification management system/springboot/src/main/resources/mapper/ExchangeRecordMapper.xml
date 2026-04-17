@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.example.mapper.ExchangeRecordMapper">
+
+    <resultMap id="ExchangeRecordResult" type="com.example.entity.ExchangeRecord">
+        <result property="id" column="id"/>
+        <result property="userId" column="user_id"/>
+        <result property="userName" column="user_name"/>
+        <result property="prizeId" column="prize_id"/>
+        <result property="prizeName" column="prize_name"/>
+        <result property="points" column="points"/>
+        <result property="status" column="status"/>
+        <result property="createTime" column="create_time"/>
+        <result property="address" column="address"/>
+    </resultMap>
+
+    <insert id="insert" parameterType="com.example.entity.ExchangeRecord">
+        insert into exchange_record (user_id, user_name, prize_id, prize_name, points, status, create_time, address)
+        values (#{userId}, #{userName}, #{prizeId}, #{prizeName}, #{points}, #{status}, #{createTime}, #{address})
+    </insert>
+
+    <update id="updateById" parameterType="com.example.entity.ExchangeRecord">
+        update exchange_record
+        <set>
+            <if test="userId != null">user_id = #{userId},</if>
+            <if test="userName != null">user_name = #{userName},</if>
+            <if test="prizeId != null">prize_id = #{prizeId},</if>
+            <if test="prizeName != null">prize_name = #{prizeName},</if>
+            <if test="points != null">points = #{points},</if>
+            <if test="status != null">status = #{status},</if>
+            <if test="createTime != null">create_time = #{createTime},</if>
+            <if test="address != null">address = #{address},</if>
+        </set>
+        where id = #{id}
+    </update>
+
+    <delete id="deleteById" parameterType="Integer">
+        delete from exchange_record where id = #{id}
+    </delete>
+
+    <select id="selectAll" parameterType="com.example.entity.ExchangeRecord" resultMap="ExchangeRecordResult">
+        select * from exchange_record
+        <where>
+            <if test="userId != null">and user_id = #{userId}</if>
+            <if test="status != null">and status = #{status}</if>
+        </where>
+        order by create_time desc
+    </select>
+
+</mapper>
