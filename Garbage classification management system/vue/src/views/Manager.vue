@@ -46,6 +46,8 @@
               <span>信息管理</span>
             </template>
             <el-menu-item index="/manager/notice">系统公告</el-menu-item>
+            <el-menu-item index="/manager/garbageKnowledge">垃圾分类科普</el-menu-item>
+            <el-menu-item index="/manager/garbageGuide">垃圾分类引导</el-menu-item>
           </el-sub-menu>
           <!-- 管理员专属菜单 -->
           <template v-if="isAdmin">
@@ -54,7 +56,8 @@
                 <el-icon><Menu /></el-icon>
                 <span>用户管理</span>
               </template>
-              <el-menu-item index="/manager/admin">管理员信息</el-menu-item>
+              <el-menu-item index="/manager/admin">用户信息</el-menu-item>
+              <el-menu-item index="/manager/feedback">用户反馈管理</el-menu-item>
             </el-sub-menu>
             <el-sub-menu index="3">
               <template #title>
@@ -71,13 +74,14 @@
                 <span>督导管理</span>
               </template>
               <el-menu-item index="/manager/supervision">督导记录</el-menu-item>
+              <el-menu-item index="/manager/garbageStation">投放点管理</el-menu-item>
+              <el-menu-item index="/manager/recycleApply">回收申请审核</el-menu-item>
             </el-sub-menu>
             <el-sub-menu index="5">
               <template #title>
                 <el-icon><Menu /></el-icon>
                 <span>数据分析</span>
               </template>
-              <el-menu-item index="/manager/weight">垃圾重量登记</el-menu-item>
               <el-menu-item index="/manager/statistics">统计分析</el-menu-item>
               <el-menu-item index="/manager/ranking">积分排行榜</el-menu-item>
             </el-sub-menu>

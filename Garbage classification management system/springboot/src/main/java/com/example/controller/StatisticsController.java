@@ -85,4 +85,19 @@ public class StatisticsController {
                 "totalWeight", garbageWeightService.getTotalWeight()
         ));
     }
+
+    @GetMapping("/recycle/total")
+    public Result getRecycleTotal() {
+        return Result.success(statisticsService.getRecycleTotal());
+    }
+
+    @GetMapping("/recycle/user")
+    public Result getUserRecycleStatistics() {
+        return Result.success(statisticsService.getUserRecycleStatistics());
+    }
+
+    @GetMapping("/total/points")
+    public Result getTotalPoints() {
+        return Result.success(statisticsService.getTotalPoints());
+    }
 }

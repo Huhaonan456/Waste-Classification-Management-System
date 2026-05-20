@@ -30,6 +30,9 @@ public class FileController {
      */
     @PostMapping("/upload")
     public Result upload(MultipartFile file) {
+        if (file == null || file.isEmpty()) {
+            return Result.error("请选择要上传的文件");
+        }
         String fileName = file.getOriginalFilename();
         try {
             if (!FileUtil.isDirectory(filePath)) {
@@ -41,8 +44,9 @@ public class FileController {
             FileUtil.writeBytes(file.getBytes(), realFilePath);
         } catch (Exception e) {
             log.error(fileName + "--文件上传失败", e);
+            return Result.error("文件上传失败");
         }
-        String url = fileBaseUrl + "/files/download/" + fileName;
+        String url = "/files/download/" + fileName;
         return Result.success(url);
     }
 

@@ -165,4 +165,92 @@ public class StatisticsService {
         
         return result;
     }
+
+    public Map<String, Object> getRecycleTotal() {
+        Map<String, Object> result = new HashMap<>();
+        List<PointsRecord> allRecords = pointsRecordMapper.selectAll(new PointsRecord());
+        
+        int bottleCount = 0;
+        int batteryCount = 0;
+        int clothesCount = 0;
+        
+        for (PointsRecord record : allRecords) {
+            String description = record.getDescription();
+            if (description != null) {
+                if (description.contains("瓶子") || description.contains("瓶")) {
+                    bottleCount++;
+                } else if (description.contains("电池") || description.contains("蓄电池") || description.contains("锂电池")) {
+                    batteryCount++;
+                } else if (description.contains("衣服") || description.contains("衣物") || description.contains("服装")) {
+                    clothesCount++;
+                }
+            }
+        }
+        
+        result.put("bottleCount", bottleCount);
+        result.put("batteryCount", batteryCount);
+        result.put("clothesCount", clothesCount);
+        result.put("totalCount", bottleCount + batteryCount + clothesCount);
+        
+        return result;
+    }
+
+    public List<Map<String, Object>> getUserRecycleStatistics() {
+        List<Map<String, Object>> result = new ArrayList<>();
+        List<PointsRecord> allRecords = pointsRecordMapper.selectAll(new PointsRecord());
+
+        Map<Integer, int[]> userRecycle = new HashMap<>();
+        Map<Integer, String> userNames = new HashMap<>();
+        Map<Integer, Integer> userPoints = new HashMap<>();
+
+        for (PointsRecord record : allRecords) {
+            int userId = record.getUserId();
+            if (!userRecycle.containsKey(userId)) {
+                userRecycle.put(userId, new int[]{0, 0, 0});
+            }
+            userNames.put(userId, record.getUserName());
+
+            userPoints.put(userId, userPoints.getOrDefault(userId, 0) + (record.getPoints() != null ? record.getPoints() : 0));
+
+            String description = record.getDescription();
+            int[] stats = userRecycle.get(userId);
+            if (description != null) {
+                if (description.contains("瓶子") || description.contains("瓶")) {
+                    stats[0]++;
+                } else if (description.contains("电池") || description.contains("蓄电池") || description.contains("锂电池")) {
+                    stats[1]++;
+                } else if (description.contains("衣服") || description.contains("衣物") || description.contains("服装")) {
+                    stats[2]++;
+                }
+            }
+        }
+
+        for (Map.Entry<Integer, int[]> entry : userRecycle.entrySet()) {
+            Map<String, Object> userStats = new HashMap<>();
+            int[] stats = entry.getValue();
+            userStats.put("userId", entry.getKey());
+            userStats.put("userName", userNames.get(entry.getKey()));
+            userStats.put("bottleCount", stats[0]);
+            userStats.put("batteryCount", stats[1]);
+            userStats.put("clothesCount", stats[2]);
+            userStats.put("totalCount", stats[0] + stats[1] + stats[2]);
+            userStats.put("totalPoints", userPoints.get(entry.getKey()));
+            result.add(userStats);
+        }
+
+        result.sort((a, b) -> Integer.compare((Integer) b.get("totalCount"), (Integer) a.get("totalCount")));
+
+        return result;
+    }
+
+    public Integer getTotalPoints() {
+        List<PointsRecord> allRecords = pointsRecordMapper.selectAll(new PointsRecord());
+        int totalPoints = 0;
+        for (PointsRecord record : allRecords) {
+            if (record.getPoints() != null) {
+                totalPoints += record.getPoints();
+            }
+        }
+        return totalPoints;
+    }
 }

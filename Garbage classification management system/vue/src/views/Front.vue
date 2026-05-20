@@ -9,9 +9,14 @@
       <div class="front-header-center">
         <el-menu :default-active="router.currentRoute.value.path" router mode="horizontal">
           <el-menu-item index="/front/home">首页</el-menu-item>
+          <el-menu-item index="/front/knowledge">垃圾分类科普</el-menu-item>
+          <el-menu-item index="/front/guide">垃圾分类引导</el-menu-item>
           <el-menu-item index="/front/points">我的积分</el-menu-item>
-          <el-menu-item index="/front/ranking">积分排行</el-menu-item>
+          <el-menu-item index="/front/recycleApply">回收申请</el-menu-item>
+          <el-menu-item index="/front/ranking">积分排行榜</el-menu-item>
           <el-menu-item index="/front/supervision">督导记录</el-menu-item>
+          <el-menu-item index="/front/feedback">用户反馈</el-menu-item>
+          <el-menu-item index="/front/map">投放点地图</el-menu-item>
           <el-menu-item index="/front/mall">积分商城</el-menu-item>
           <el-menu-item index="/front/person">个人中心</el-menu-item>
         </el-menu>

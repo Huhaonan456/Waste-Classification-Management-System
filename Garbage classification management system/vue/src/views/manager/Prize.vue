@@ -58,7 +58,7 @@
         </el-form-item>
         <el-form-item prop="image" label="奖品图片">
           <el-upload
-              :action="baseUrl + '/files/upload'"
+              :action="uploadUrl"
               :on-success="handleFileUpload"
               list-type="picture"
               >
@@ -82,7 +82,8 @@ import request from "@/utils/request.js";
 import {ElMessage, ElMessageBox} from "element-plus";
 import {Delete, Edit, Plus, Minus} from "@element-plus/icons-vue";
 
-const baseUrl = import.meta.env.VITE_BASE_URL
+// 使用相对路径，通过Vite代理转发
+const uploadUrl = '/files/upload'
 
 const data = reactive({
   formVisible: false,

@@ -1,0 +1,56 @@
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.example.mapper.GarbageKnowledgeMapper">
+
+    <select id="selectAll" resultType="com.example.entity.GarbageKnowledge">
+        select * from `garbage_knowledge`
+        <where>
+            <if test="title != null"> and title like concat('%', #{title}, '%')</if>
+        </where>
+        order by create_time desc
+    </select>
+
+    <delete id="deleteById">
+        delete from `garbage_knowledge`
+        where id = #{id}
+    </delete>
+
+    <insert id="insert" parameterType="com.example.entity.GarbageKnowledge" useGeneratedKeys="true">
+        insert into `garbage_knowledge`
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="id != null">id,</if>
+            <if test="title != null">title,</if>
+            <if test="content != null">content,</if>
+            <if test="image != null">image,</if>
+            <if test="createTime != null">create_time,</if>
+        </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="id != null">#{id},</if>
+            <if test="title != null">#{title},</if>
+            <if test="content != null">#{content},</if>
+            <if test="image != null">#{image},</if>
+            <if test="createTime != null">#{createTime},</if>
+        </trim>
+    </insert>
+
+    <update id="updateById" parameterType="com.example.entity.GarbageKnowledge">
+        update `garbage_knowledge`
+        <set>
+            <if test="title != null">
+                title = #{title},
+            </if>
+            <if test="content != null">
+                content = #{content},
+            </if>
+            <if test="image != null">
+                image = #{image},
+            </if>
+            <if test="createTime != null">
+                create_time = #{createTime},
+            </if>
+        </set>
+        where id = #{id}
+    </update>
+
+</mapper>

@@ -233,4 +233,85 @@ INSERT INTO `garbage_weight` VALUES (6, 5, '赵六', 7.00, 5.00, 3.50, 15.50, '2
 INSERT INTO `garbage_weight` VALUES (7, 5, '赵六', 6.50, 4.20, 3.00, 13.70, '2024-07-17 07:30:00');
 INSERT INTO `garbage_weight` VALUES (8, 6, '钱七', 2.00, 1.50, 0.50, 4.00, '2024-07-16 10:00:00');
 
+-- ----------------------------
+-- Table structure for garbage_knowledge (垃圾分类科普)
+-- ----------------------------
+DROP TABLE IF EXISTS `garbage_knowledge`;
+CREATE TABLE `garbage_knowledge`  (
+  `id` int(10) NOT NULL AUTO_INCREMENT COMMENT '主键ID',
+  `title` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NULL DEFAULT NULL COMMENT '标题',
+  `content` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NULL COMMENT '内容',
+  `image` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NULL DEFAULT NULL COMMENT '图片',
+  `create_time` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NULL DEFAULT NULL COMMENT '创建时间',
+  PRIMARY KEY (`id`) USING BTREE
+) ENGINE = InnoDB AUTO_INCREMENT = 1 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_unicode_ci COMMENT = '垃圾分类科普表' ROW_FORMAT = Dynamic;
+
+-- ----------------------------
+-- Records of garbage_knowledge
+-- ----------------------------
+INSERT INTO `garbage_knowledge` VALUES (1, '什么是垃圾分类', '垃圾分类，是指按一定规定或标准将垃圾分类储存、分类投放和分类搬运，从而转变成公共资源的一系列活动的总称。分类的目的是提高垃圾的资源价值和经济价值，力争物尽其用。', 'http://localhost:9090/files/download/knowledge1.jpg', '2024-07-16 00:00:00');
+INSERT INTO `garbage_knowledge` VALUES (2, '垃圾分类的好处', '垃圾分类的好处是显而易见的。垃圾分类后被送到工厂而不是填埋场，既省下了土地，又避免了填埋或焚烧所产生的污染，还可以变废为宝。', 'http://localhost:9090/files/download/knowledge2.jpg', '2024-07-16 00:00:00');
+
+-- ----------------------------
+-- Table structure for garbage_guide (垃圾分类引导)
+-- ----------------------------
+DROP TABLE IF EXISTS `garbage_guide`;
+CREATE TABLE `garbage_guide`  (
+  `id` int(10) NOT NULL AUTO_INCREMENT COMMENT '主键ID',
+  `name` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NULL DEFAULT NULL COMMENT '垃圾名称',
+  `type` varchar(50) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NULL DEFAULT NULL COMMENT '垃圾类型',
+  `description` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NULL COMMENT '说明',
+  `create_time` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NULL DEFAULT NULL COMMENT '创建时间',
+  PRIMARY KEY (`id`) USING BTREE
+) ENGINE = InnoDB AUTO_INCREMENT = 1 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_unicode_ci COMMENT = '垃圾分类引导表' ROW_FORMAT = Dynamic;
+
+-- ----------------------------
+-- Records of garbage_guide
+-- ----------------------------
+INSERT INTO `garbage_guide` VALUES (1, '果皮', '湿垃圾', '果皮是湿垃圾，包括苹果皮、香蕉皮、西瓜皮等。', '2024-07-16 00:00:00');
+INSERT INTO `garbage_guide` VALUES (2, '塑料瓶', '可回收物', '塑料瓶是可回收物，清洁后请压扁投放。', '2024-07-16 00:00:00');
+INSERT INTO `garbage_guide` VALUES (3, '电池', '有害垃圾', '电池是有害垃圾，包括纽扣电池、充电电池、手机电池等。', '2024-07-16 00:00:00');
+INSERT INTO `garbage_guide` VALUES (4, '碎玻璃', '干垃圾', '碎玻璃是干垃圾，需要包裹后投放。', '2024-07-16 00:00:00');
+
+-- ----------------------------
+-- Table structure for feedback (用户反馈)
+-- ----------------------------
+DROP TABLE IF EXISTS `feedback`;
+CREATE TABLE `feedback`  (
+  `id` int(10) NOT NULL AUTO_INCREMENT COMMENT '主键ID',
+  `user_id` int(10) NULL DEFAULT NULL COMMENT '用户ID',
+  `username` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NULL DEFAULT NULL COMMENT '用户名',
+  `content` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NULL COMMENT '反馈内容',
+  `status` varchar(20) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NULL DEFAULT 'pending' COMMENT '状态(pending:待处理, resolved:已处理)',
+  `reply` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NULL DEFAULT NULL COMMENT '回复内容',
+  `create_time` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NULL DEFAULT NULL COMMENT '创建时间',
+  `reply_time` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NULL DEFAULT NULL COMMENT '回复时间',
+  PRIMARY KEY (`id`) USING BTREE
+) ENGINE = InnoDB AUTO_INCREMENT = 1 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_unicode_ci COMMENT = '用户反馈表' ROW_FORMAT = Dynamic;
+
+-- ----------------------------
+-- Table structure for garbage_station (垃圾投放点)
+-- ----------------------------
+DROP TABLE IF EXISTS `garbage_station`;
+CREATE TABLE `garbage_station`  (
+  `id` int(10) NOT NULL AUTO_INCREMENT COMMENT '主键ID',
+  `name` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NULL DEFAULT NULL COMMENT '站点名称',
+  `address` varchar(500) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NULL DEFAULT NULL COMMENT '详细地址',
+  `latitude` decimal(12, 8) NULL DEFAULT NULL COMMENT '纬度',
+  `longitude` decimal(12, 8) NULL DEFAULT NULL COMMENT '经度',
+  `type` varchar(50) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NULL DEFAULT NULL COMMENT '站点类型',
+  `description` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NULL DEFAULT NULL COMMENT '描述',
+  `create_time` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NULL DEFAULT NULL COMMENT '创建时间',
+  PRIMARY KEY (`id`) USING BTREE
+) ENGINE = InnoDB AUTO_INCREMENT = 1 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_unicode_ci COMMENT = '垃圾投放点表' ROW_FORMAT = Dynamic;
+
+-- ----------------------------
+-- Records of garbage_station
+-- ----------------------------
+INSERT INTO `garbage_station` VALUES (1, '中心广场投放点', '市中心广场北侧', 31.2304, 121.4737, '综合投放', '24小时开放，设有可回收物、有害垃圾、湿垃圾、干垃圾四类投放箱', '2024-07-16 00:00:00');
+INSERT INTO `garbage_station` VALUES (2, '科技园投放点', '科技园A区东门', 31.2397, 121.4998, '综合投放', '工作日7:00-21:00开放', '2024-07-16 00:00:00');
+INSERT INTO `garbage_station` VALUES (3, '居民区投放点', '幸福小区南门', 31.2256, 121.4689, '综合投放', '设有智能分类设备', '2024-07-16 00:00:00');
+INSERT INTO `garbage_station` VALUES (4, '商业区投放点', '商业街中段', 31.2320, 121.4850, '可回收物', '专门回收各类可回收物品', '2024-07-16 00:00:00');
+INSERT INTO `garbage_station` VALUES (5, '学校投放点', '第一中学西门', 31.2410, 121.4780, '综合投放', '学生垃圾分类教育示范点', '2024-07-16 00:00:00');
+
 SET FOREIGN_KEY_CHECKS = 1;
